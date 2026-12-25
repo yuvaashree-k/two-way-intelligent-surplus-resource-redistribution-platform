@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Share & Care</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header>
+        <h2>Share & Care</h2>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1 id="welcomeMessage">Welcome!</h1>
+
+        <p class="subtitle">
+            Together, let's reduce waste and redistribute useful resources.
+        </p>
+
+        <h2>What would you like to do today?</h2>
+
+        <div class="choice-container">
+
+            <div class="choice-card">
+                <div class="icon">❤️</div>
+                <h3>Donate Resources</h3>
+                <p>
+                    Share surplus food, clothes and other usable
+                    resources with people who need them.
+                </p>
+                <button id="donateBtn">Donate Now</button>
+            </div>
+
+            <div class="choice-card">
+                <div class="icon">📦</div>
+                <h3>Receive Resources</h3>
+                <p>
+                    Find available resources and request items
+                    required by you or your organization.
+                </p>
+                <button id="receiveBtn">Find Resources</button>
+            </div>
+
+        </div>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

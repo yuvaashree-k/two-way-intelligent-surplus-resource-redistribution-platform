@@ -1,7 +1,8 @@
-
-from sqlalchemy import Column, Integer, String, Enum, Text, Boolean, TIMESTAMP
+from sqlalchemy import (
+    Column, Integer, String, Enum, Text, Boolean, TIMESTAMP,
+    ForeignKey, Numeric, DateTime, text
+)
 from sqlalchemy.sql import func
-
 from database import Base
 
 
@@ -23,3 +24,39 @@ class User(Base):
     address = Column(Text, nullable=True)
     is_verified = Column(Boolean, default=False)
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp())
+
+class ResourceOffer(Base):
+    __tablename__ = "resource_offers"
+
+    offer_id = Column(Integer, primary_key=True, autoincrement=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.user_id"),
+        nullable=False
+    )
+
+    category = Column(String(50), nullable=False)
+    description = Column(Text, nullable=True)
+    quantity = Column(Numeric(10, 2), nullable=False)
+    unit = Column(String(30), nullable=True)
+    item_condition = Column(String(50), nullable=True)
+    image_path = Column(String(255), nullable=True)
+
+    ai_verification_status = Column(
+        String(30),
+        server_default=text("'PENDING'")
+    )
+
+    expiry_date = Column(DateTime, nullable=True)
+    pickup_location = Column(Text, nullable=True)
+
+    status = Column(
+        String(30),
+        server_default=text("'AVAILABLE'")
+    )
+
+    created_at = Column(
+        TIMESTAMP,
+        server_default=func.current_timestamp()
+    )
