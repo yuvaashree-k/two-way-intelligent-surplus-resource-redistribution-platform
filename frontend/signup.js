@@ -1,4 +1,3 @@
-
 const signupForm = document.getElementById("signupForm");
 const message = document.getElementById("message");
 
@@ -28,16 +27,28 @@ signupForm.addEventListener("submit", async function(event) {
 
         if (response.ok) {
             message.style.color = "green";
-            message.textContent = "Registration successful! User ID: " + result.user_id;
+            message.textContent =
+                "Registration successful! User ID: " + result.user_id;
+
             signupForm.reset();
+
         } else {
             message.style.color = "red";
-            message.textContent = result.detail || "Registration failed!";
+
+            if (Array.isArray(result.detail)) {
+                message.textContent = result.detail
+                    .map(error => error.msg)
+                    .join(", ");
+            } else {
+                message.textContent = result.detail || "Registration failed!";
+            }
         }
 
     } catch (error) {
         message.style.color = "red";
-        message.textContent = "Cannot connect to server. Please try again.";
+        message.textContent =
+            "Cannot connect to server. Please try again.";
+
         console.error(error);
     }
 });

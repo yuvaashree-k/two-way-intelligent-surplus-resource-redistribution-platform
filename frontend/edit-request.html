@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Resource Request</title>
+    <link rel="stylesheet" href="edit-request.css">
+</head>
+<body>
+
+    <div class="edit-container">
+        <h1>Edit Resource Request</h1>
+
+        <form id="editRequestForm">
+
+            <label>Resource Name</label>
+            <input type="text" id="resource_name" required>
+
+            <label>Category</label>
+            <input type="text" id="category" required>
+
+            <label>Description</label>
+            <textarea id="description"></textarea>
+
+            <label>Quantity</label>
+            <input type="number" id="quantity" step="0.01" min="0.01" required>
+
+            <label>Unit</label>
+            <input type="text" id="unit">
+
+            <label>Urgency</label>
+            <select id="urgency">
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+            </select>
+
+            <label>Required By</label>
+            <input type="datetime-local" id="required_by">
+
+            <label>Delivery Location</label>
+            <input type="text" id="delivery_location">
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <button id="backBtn">Back to My Requests</button>
+        <p id="message"></p>
+    </div>
+
+    <script src="edit-request.js"></script>
+</body>
+</html>

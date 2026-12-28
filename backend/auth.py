@@ -4,14 +4,27 @@ import jwt
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 
+from fastapi import Depends, HTTPException
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy.orm import Session
+
+from database import get_db
+from models import User
+
 load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is missing in .env file")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
+security = HTTPBearer()
 
+
+# Generate JWT access token
 def create_access_token(user_id: int, account_type: str):
 
     expire = datetime.now(timezone.utc) + timedelta(
@@ -24,24 +37,14 @@ def create_access_token(user_id: int, account_type: str):
         "exp": expire
     }
 
-    token = jwt.encode(
+    return jwt.encode(
         payload,
         SECRET_KEY,
         algorithm=ALGORITHM
     )
 
-    return token
 
-from fastapi import Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-
-from database import get_db
-from models import User
-from sqlalchemy.orm import Session
-
-security = HTTPBearer()
-
-
+# Verify JWT token and get logged-in user
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
@@ -74,3 +77,4 @@ def get_current_user(
         )
 
     return user
+

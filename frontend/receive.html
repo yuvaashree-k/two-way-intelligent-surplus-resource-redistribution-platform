@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receive Resources - Share & Care</title>
+    <link rel="stylesheet" href="receive.css">
+</head>
+<body>
+
+    <div class="receive-container">
+
+        <h1>Request Resources</h1>
+        <p>Tell us what resources you need.</p>
+
+        <form id="receiveForm">
+
+            <label>Resource Name</label>
+            <input
+                type="text"
+                id="resource_name"
+                placeholder="Example: Rice Bags, Books"
+                required
+            >
+
+            <label>Resource Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Books">Books</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                id="description"
+                placeholder="Describe what you need"
+            ></textarea>
+
+            <label>Quantity</label>
+            <input
+                type="number"
+                id="quantity"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label>Unit</label>
+            <input
+                type="text"
+                id="unit"
+                placeholder="Example: kg, pieces, meals"
+            >
+
+            <label>Urgency</label>
+            <select id="urgency" required>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+            </select>
+
+            <label>Required By</label>
+            <input type="datetime-local" id="required_by">
+
+            <label>Delivery Location</label>
+            <textarea
+                id="delivery_location"
+                placeholder="Enter your location"
+                required
+            ></textarea>
+
+            <button type="submit">Submit Resource Request</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <button type="button" id="backBtn">Back to Dashboard</button>
+
+    </div>
+
+    <script src="receive.js"></script>
+
+</body>
+</html>

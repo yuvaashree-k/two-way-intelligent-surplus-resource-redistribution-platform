@@ -1,4 +1,3 @@
-
 const donateForm = document.getElementById("donateForm");
 const message = document.getElementById("message");
 
@@ -14,6 +13,7 @@ donateForm.addEventListener("submit", async function(event) {
     }
 
     const donationData = {
+        resource_name: document.getElementById("resource_name").value,
         category: document.getElementById("category").value,
         description: document.getElementById("description").value,
         quantity: parseFloat(document.getElementById("quantity").value),
@@ -37,7 +37,8 @@ donateForm.addEventListener("submit", async function(event) {
 
         if (response.ok) {
             message.style.color = "green";
-            message.textContent = "Donation submitted successfully! Offer ID: " + result.offer_id;
+            message.textContent =
+                "Donation submitted successfully! Offer ID: " + result.offer_id;
 
             donateForm.reset();
         } else {

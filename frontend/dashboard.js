@@ -44,12 +44,20 @@ document.getElementById("donateBtn").addEventListener("click", function() {
 });
 
 // Receive button
+// Receive button
 document.getElementById("receiveBtn").addEventListener("click", function() {
-    message.textContent = "Receiver section will be available soon!";
+    window.location.href = "receive.html";
 });
 
 // Logout button
 document.getElementById("logoutBtn").addEventListener("click", function() {
     localStorage.removeItem("access_token");
     window.location.href = "login.html";
+});
+// My Donations button
+document.getElementById("myDonationsBtn").addEventListener("click", function() {
+    window.location.href = "my-donations.html";
+});
+document.getElementById("myRequestsBtn").addEventListener("click", function() {
+    window.location.href = "my-requests.html";
 });
