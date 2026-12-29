@@ -104,6 +104,9 @@ class Transaction(Base):
 
     matched_quantity = Column(Numeric(10, 2), nullable=False)
     actual_handed_quantity = Column(Numeric(10, 2), nullable=True)
+    actual_handed_quantity = Column(Numeric(10, 2), nullable=True)
+    actual_received_quantity = Column(Numeric(10, 2), nullable=True)
+
 
     handover_location = Column(Text, nullable=True)
     handover_datetime = Column(DateTime, nullable=True)

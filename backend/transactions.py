@@ -137,6 +137,7 @@ def get_my_transactions(db: Session = Depends(get_db), current_user: User = Depe
             "unit": offer.unit if offer else "units",
             "matched_quantity": float(t.matched_quantity),
             "actual_handed_quantity": float(t.actual_handed_quantity) if t.actual_handed_quantity is not None else None,
+            "actual_received_quantity": float(t.actual_received_quantity) if t.actual_received_quantity is not None else None,
             "handover_location": t.handover_location,
             "handover_datetime": t.handover_datetime,
             "handover_notes": t.handover_notes,
@@ -231,8 +232,8 @@ def confirm_receipt(
         raise HTTPException(status_code=403, detail="Only the receiver can confirm receipt")
 
     if payload.actual_received_quantity is not None:
-        txn.actual_handed_quantity = payload.actual_received_quantity
-    txn.receipt_notes = payload.receipt_notes
+    txn.actual_received_quantity = payload.actual_received_quantity
+
 
     if payload.is_received_ok:
         txn.delivery_status = "COMPLETED"
