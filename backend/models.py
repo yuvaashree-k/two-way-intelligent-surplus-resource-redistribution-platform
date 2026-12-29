@@ -60,3 +60,71 @@ class ResourceOffer(Base):
         TIMESTAMP,
         server_default=func.current_timestamp()
     )
+class ResourceRequest(Base):
+    __tablename__ = "resource_requests"
+
+    request_id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    category = Column(String(50), nullable=False)
+    description = Column(Text, nullable=True)
+    quantity = Column(Numeric(10, 2), nullable=False)
+    unit = Column(String(30), nullable=True)
+    urgency_level = Column(String(30), server_default=text("'NORMAL'"))
+    delivery_location = Column(Text, nullable=True)
+    status = Column(String(30), server_default=text("'OPEN'"))
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp())
+
+
+class Match(Base):
+    __tablename__ = "matches"
+
+    match_id = Column(Integer, primary_key=True, autoincrement=True)
+    offer_id = Column(Integer, ForeignKey("resource_offers.offer_id"), nullable=False)
+    request_id = Column(Integer, ForeignKey("resource_requests.request_id"), nullable=False)
+    donor_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    receiver_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    matched_quantity = Column(Numeric(10, 2), nullable=False)
+
+    donor_response = Column(String(20), server_default=text("'PENDING'"))
+    receiver_response = Column(String(20), server_default=text("'PENDING'"))
+    match_status = Column(String(20), server_default=text("'PENDING'"))
+
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp())
+
+
+class Transaction(Base):
+    __tablename__ = "transactions"
+
+    transaction_id = Column(Integer, primary_key=True, autoincrement=True)
+    match_id = Column(Integer, ForeignKey("matches.match_id"), nullable=False)
+    offer_id = Column(Integer, ForeignKey("resource_offers.offer_id"), nullable=False)
+    request_id = Column(Integer, ForeignKey("resource_requests.request_id"), nullable=False)
+    donor_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    receiver_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+
+    matched_quantity = Column(Numeric(10, 2), nullable=False)
+    actual_handed_quantity = Column(Numeric(10, 2), nullable=True)
+
+    handover_location = Column(Text, nullable=True)
+    handover_datetime = Column(DateTime, nullable=True)
+    handover_notes = Column(Text, nullable=True)
+
+    delivery_status = Column(String(30), server_default=text("'CONFIRMED'"))
+    delay_or_cancel_reason = Column(Text, nullable=True)
+
+    receipt_confirmed_at = Column(DateTime, nullable=True)
+    receipt_notes = Column(Text, nullable=True)
+
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp())
+    updated_at = Column(TIMESTAMP, server_default=func.current_timestamp(), onupdate=func.current_timestamp())
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    notification_id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
+    transaction_id = Column(Integer, ForeignKey("transactions.transaction_id"), nullable=True)
+    message = Column(Text, nullable=False)
+    is_read = Column(Boolean, default=False)
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp())

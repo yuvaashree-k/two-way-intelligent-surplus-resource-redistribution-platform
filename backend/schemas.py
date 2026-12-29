@@ -27,3 +27,28 @@ class ResourceOfferCreate(BaseModel):
     item_condition: Optional[str] = None
     expiry_date: Optional[datetime] = None
     pickup_location: Optional[str] = None
+from pydantic import BaseModel
+from typing import Optional
+from datetime import datetime
+
+
+class MatchResponseInput(BaseModel):
+    action: str  # "ACCEPTED" or "REJECTED"
+
+
+class HandoverUpdateInput(BaseModel):
+    handover_location: str
+    handover_datetime: datetime
+    handover_notes: Optional[str] = None
+
+
+class DeliveryStatusInput(BaseModel):
+    delivery_status: str  # "HANDED_OVER", "DELIVERED", "DELAYED", "CANCELLED"
+    actual_handed_quantity: Optional[float] = None
+    reason: Optional[str] = None
+
+
+class ReceiptConfirmInput(BaseModel):
+    is_received_ok: bool
+    actual_received_quantity: Optional[float] = None
+    receipt_notes: Optional[str] = None

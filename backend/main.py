@@ -8,6 +8,8 @@ from database import get_db
 from models import User, ResourceOffer
 from schemas import UserCreate, UserLogin, ResourceOfferCreate
 from auth import create_access_token
+from database import Base, engine
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Two Way Intelligent Surplus Resource Redistribution Platform"
@@ -176,3 +178,5 @@ def create_resource_offer(
         "status": new_offer.status,
         "ai_verification_status": new_offer.ai_verification_status
     }
+from transactions import router as transactions_router
+app.include_router(transactions_router)

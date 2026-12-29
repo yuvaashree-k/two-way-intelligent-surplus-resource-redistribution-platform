@@ -53,3 +53,6 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
     localStorage.removeItem("access_token");
     window.location.href = "login.html";
 });
+document.getElementById("transactionsBtn").addEventListener("click", function() {
+    window.location.href = "transaction.html";
+});

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions & Delivery | Share & Care</title>
+    <link rel="stylesheet" href="transaction.css">
+</head>
+<body>
+
+    <header>
+        <h2>Share & Care</h2>
+        <div class="nav-actions">
+            <button id="seedBtn" class="btn-outline" title="Create a test match to try out workflows">+ Generate Test Match</button>
+            <button id="dashboardBtn" class="btn-secondary">Dashboard</button>
+            <button id="logoutBtn" class="btn-danger">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-top">
+            <div>
+                <h1>Transactions & Delivery Tracking</h1>
+                <p class="subtitle">Confirm matches, schedule handovers, track delivery stages, and confirm receipt.</p>
+            </div>
+        </div>
+
+        <p id="statusBanner" class="banner hidden"></p>
+
+        <!-- Notifications Section -->
+        <section class="card-panel notifications-panel">
+            <div class="panel-header">
+                <h3>🔔 Recent Notifications</h3>
+                <span id="unreadCount" class="badge">0 Unread</span>
+            </div>
+            <ul id="notificationsList" class="notif-list">
+                <li class="empty-text">Loading notifications...</li>
+            </ul>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="matchesTab">1. Pending Matches (<span id="matchCount">0</span>)</button>
+            <button class="tab-btn" data-tab="activeTab">2. Active Deliveries (<span id="activeCount">0</span>)</button>
+            <button class="tab-btn" data-tab="historyTab">3. Transaction History (<span id="historyCount">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Pending Matches -->
+        <section id="matchesTab" class="tab-content active">
+            <div id="matchesContainer" class="cards-grid">
+                <p class="empty-text">Loading matches...</p>
+            </div>
+        </section>
+
+        <!-- Tab 2: Active Transactions -->
+        <section id="activeTab" class="tab-content">
+            <div id="activeContainer" class="cards-grid">
+                <p class="empty-text">Loading active transactions...</p>
+            </div>
+        </section>
+
+        <!-- Tab 3: Completed & Cancelled History -->
+        <section id="historyTab" class="tab-content">
+            <div id="historyContainer" class="cards-grid">
+                <p class="empty-text">Loading transaction history...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="transaction.js"></script>
+</body>
+</html>
