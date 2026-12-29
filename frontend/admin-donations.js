@@ -63,7 +63,22 @@ details.forEach(([label, value]) => {
     p.textContent = label + ": " + value;
     card.appendChild(p);
 });
+// Display donation image
+if (donation.image_path) {
+    const image = document.createElement("img");
 
+    image.src =
+        `http://127.0.0.1:8000/uploads/${encodeURIComponent(donation.image_path)}`;
+
+    image.alt = donation.resource_name || "Donation Image";
+    image.className = "donation-image";
+
+    card.appendChild(image);
+} else {
+    const noImage = document.createElement("p");
+    noImage.textContent = "No image uploaded.";
+    card.appendChild(noImage);
+}
 // Add Approve and Reject buttons
 if (donation.verification_status === "PENDING") {
 

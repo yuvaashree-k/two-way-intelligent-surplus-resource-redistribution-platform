@@ -42,7 +42,12 @@
 
             <label>Condition</label>
             <input type="text" id="item_condition" placeholder="Fresh, Good, Unused">
-
+            <label>Upload Resource Image</label>
+            <input
+                type="file"
+                id="resource_image"
+                accept="image/*"
+            >
             <label>Expiry Date (if applicable)</label>
             <input type="datetime-local" id="expiry_date">
 
@@ -56,6 +61,7 @@
         </form>
     </div>
 
-    <script src="donate.js"></script>
+    <script src="offline-storage.js"></script>
+<script src="donate.js"></script>
 </body>
 </html>

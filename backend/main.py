@@ -1,4 +1,8 @@
+import os
+import uuid
 
+from fastapi import UploadFile, File
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from auth import create_access_token, get_current_user
 from fastapi import FastAPI, Depends, HTTPException, Body
@@ -17,6 +21,17 @@ from schemas import (
 
 app = FastAPI(
     title="Two Way Intelligent Surplus Resource Redistribution Platform"
+)
+# Image storage setup
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
+
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory=UPLOAD_DIR),
+    name="uploads"
 )
 # Create database tables if they do not exist
 Base.metadata.create_all(bind=engine)
@@ -116,6 +131,8 @@ def login_user(user: UserLogin, db: Session = Depends(get_db)):
 
 
 # USER PROFILE
+
+# USER PROFILE
 @app.get("/profile")
 def get_profile(current_user: User = Depends(get_current_user)):
 
@@ -123,10 +140,13 @@ def get_profile(current_user: User = Depends(get_current_user)):
         "user_id": current_user.user_id,
         "name": current_user.name,
         "email": current_user.email,
+        "phone": current_user.phone,
         "account_type": current_user.account_type,
         "organization_name": current_user.organization_name,
+        "address": current_user.address,
         "is_verified": current_user.is_verified
     }
+
 
 
 # CREATE RESOURCE OFFER / DONATION
@@ -170,6 +190,71 @@ def create_resource_offer(
         "ai_verification_status": new_offer.ai_verification_status
     }
 
+
+# UPLOAD DONATION IMAGE
+@app.post("/resource-offers/{offer_id}/image")
+async def upload_resource_image(
+    offer_id: int,
+    image: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    # Check whether the donation belongs to the logged-in user
+    donation = db.query(ResourceOffer).filter(
+        ResourceOffer.offer_id == offer_id,
+        ResourceOffer.user_id == current_user.user_id
+    ).first()
+
+    if not donation:
+        raise HTTPException(
+            status_code=404,
+            detail="Donation not found"
+        )
+
+    # Allow only supported image formats
+    allowed_types = ["image/jpeg", "image/png", "image/webp"]
+
+    if image.content_type not in allowed_types:
+        raise HTTPException(
+            status_code=400,
+            detail="Only JPG, PNG and WEBP images are allowed"
+        )
+
+    # Read image and check file size (maximum 5 MB)
+    image_data = await image.read()
+
+    if len(image_data) > 5 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="Image size must be below 5 MB"
+        )
+
+    # Generate a unique filename
+    extension = os.path.splitext(image.filename)[1].lower()
+
+    if extension not in [".jpg", ".jpeg", ".png", ".webp"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid image extension"
+        )
+
+    filename = f"{uuid.uuid4()}{extension}"
+    file_path = os.path.join(UPLOAD_DIR, filename)
+
+    # Save image
+    with open(file_path, "wb") as file:
+        file.write(image_data)
+
+    # Save image path in database
+    donation.image_path = filename
+    db.commit()
+    db.refresh(donation)
+
+    return {
+        "message": "Donation image uploaded successfully!",
+        "offer_id": donation.offer_id,
+        "image_path": donation.image_path
+    }
 
 # CREATE RESOURCE REQUEST
 @app.post("/resource-requests")
@@ -231,6 +316,7 @@ def get_my_donations(
                 "quantity": float(donation.quantity),
                 "unit": donation.unit,
                 "item_condition": donation.item_condition,
+                "image_path": donation.image_path,
                 "expiry_date": donation.expiry_date,
                 "pickup_location": donation.pickup_location,
                 "status": donation.status,
@@ -605,6 +691,7 @@ def get_all_donations(
                 "quantity": float(donation.quantity),
                 "unit": donation.unit,
                 "item_condition": donation.item_condition,
+                "image_path": donation.image_path,
                 "pickup_location": donation.pickup_location,
                 "status": donation.status,
                 "verification_status": donation.verification_status,

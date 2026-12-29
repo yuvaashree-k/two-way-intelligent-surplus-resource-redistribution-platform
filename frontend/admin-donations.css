@@ -71,3 +71,11 @@ main h2 {
         padding: 20px;
     }
 }
+.donation-image {
+    width: 200px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+}

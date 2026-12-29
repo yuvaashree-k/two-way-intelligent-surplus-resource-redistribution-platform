@@ -44,6 +44,7 @@ receiveForm.addEventListener("submit", async function(event) {
                 result.request_id;
 
             receiveForm.reset();
+
         } else {
             message.style.color = "red";
 
@@ -58,9 +59,23 @@ receiveForm.addEventListener("submit", async function(event) {
         }
 
     } catch (error) {
-        message.style.color = "red";
-        message.textContent = "Cannot connect to server!";
         console.error(error);
+
+        try {
+            await saveOfflineSubmission("REQUEST", requestData);
+
+            message.style.color = "orange";
+            message.textContent =
+                "No internet connection. Resource request saved on this device and waiting to sync.";
+
+            receiveForm.reset();
+
+        } catch (storageError) {
+            console.error(storageError);
+            message.style.color = "red";
+            message.textContent =
+                "Unable to submit or save request offline.";
+        }
     }
 });
 

@@ -1,3 +1,4 @@
+
 const token = localStorage.getItem("access_token");
 const requestsList = document.getElementById("requestsList");
 
@@ -5,6 +6,20 @@ if (!token) {
     window.location.href = "login.html";
 } else {
     loadRequests();
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) {
+        return "Not specified";
+    }
+
+    const date = new Date(dateValue);
+
+    if (isNaN(date.getTime())) {
+        return "Not specified";
+    }
+
+    return date.toLocaleDateString("en-IN");
 }
 
 async function loadRequests() {
@@ -58,33 +73,40 @@ function displayRequests(requests) {
             <p><strong>Urgency:</strong> ${request.urgency}</p>
             <p><strong>Delivery Location:</strong> ${request.delivery_location || "Not specified"}</p>
             <p><strong>Status:</strong> <span class="status">${request.status}</span></p>
+
+            <p><strong>Verification Status:</strong> ${request.verification_status || "Pending"}</p>
+            <p><strong>Date Submitted:</strong> ${formatDate(request.created_at)}</p>
+            <p><strong>Required By:</strong> ${formatDate(request.required_by)}</p>
         `;
 
         requestsList.appendChild(card);
+
         const deleteBtn = document.createElement("button");
-deleteBtn.textContent = "Delete";
-deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
 
-deleteBtn.addEventListener("click", function() {
-    deleteRequest(request.request_id);
-});
+        deleteBtn.addEventListener("click", function() {
+            deleteRequest(request.request_id);
+        });
 
-card.appendChild(deleteBtn);
+        card.appendChild(deleteBtn);
+
         const editBtn = document.createElement("button");
-editBtn.textContent = "Edit";
-editBtn.className = "edit-btn";
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit-btn";
 
-editBtn.addEventListener("click", function() {
-    window.location.href = `edit-request.html?id=${request.request_id}`;
-});
+        editBtn.addEventListener("click", function() {
+            window.location.href = `edit-request.html?id=${request.request_id}`;
+        });
 
-card.appendChild(editBtn);
+        card.appendChild(editBtn);
     });
 }
 
 document.getElementById("backBtn").addEventListener("click", function() {
     window.location.href = "dashboard.html";
 });
+
 async function deleteRequest(requestId) {
 
     const confirmDelete = confirm(
