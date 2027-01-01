@@ -7,66 +7,299 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f8f5;
+    background: #f8f7f1;
     color: #333;
-    padding: 30px;
 }
 
-.donate-container {
-    max-width: 600px;
-    margin: 20px auto;
-    background-color: white;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+/* HEADER */
+
+.page-header {
+    background: #245c42;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-h1 {
-    color: #246b45;
-    margin-bottom: 10px;
-}
-
-.donate-container p {
-    color: #666;
-    margin-bottom: 25px;
-}
-
-form label {
-    display: block;
-    margin-top: 18px;
-    margin-bottom: 7px;
+.back-link {
+    color: white;
+    text-decoration: none;
     font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
     font-size: 14px;
 }
 
+.page-header span {
+    font-size: 13px;
+    color: #dce9df;
+}
+
+/* BANNER */
+
+.donate-page {
+    padding-bottom: 25px;
+}
+
+.donate-banner {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 45px 9%;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(20, 48, 32, 0.65),
+            rgba(20, 48, 32, 0.15)
+        ),
+        url("images/bg.jpg");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.banner-content {
+    max-width: 650px;
+}
+
+.banner-content > p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #e3eadc;
+}
+
+.banner-content h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.banner-content h3 {
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+/* FORM CONTAINER */
+
+.donate-container {
+    max-width: 760px;
+    width: calc(100% - 35px);
+    margin: 45px auto;
+    padding: 40px 45px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(36, 92, 66, 0.08);
+    border: 1px solid #eeeee6;
+}
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+.form-heading h2 {
+    color: #245c42;
+    font-size: 26px;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SECTION HEADINGS */
+
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #245c42;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 28px 0 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e9eee8;
+}
+
+.form-section-title span {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9f2e9;
+    color: #245c42;
+    font-size: 12px;
+}
+
+.second-section {
+    margin-top: 38px;
+}
+
+/* INPUT FIELDS */
+
+form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select,
 textarea {
-    min-height: 75px;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 21px;
+    border: 1px solid #deded8;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #36845c;
+    box-shadow: 0 0 0 3px rgba(54, 132, 92, 0.10);
+}
+
+textarea {
+    min-height: 90px;
     resize: vertical;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: #aaa;
+}
+
+/* TWO COLUMN FIELDS */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* IMAGE UPLOAD */
+
+.upload-box {
+    background: #f8faf7;
+    border: 1.5px dashed #9ab7a1;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #245c42;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.upload-box span {
+    color: #888;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.upload-box input {
+    max-width: 300px;
+    margin: auto;
+    font-size: 13px;
+    padding: 8px;
+    background: white;
+}
+
+/* SUBMIT BUTTON */
+
 form button {
     width: 100%;
-    margin-top: 25px;
-    padding: 13px;
-    background-color: #246b45;
+    padding: 16px;
+    margin-top: 12px;
+    background: #245c42;
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 form button:hover {
-    background-color: #194d31;
+    background: #19452f;
+    transform: translateY(-2px);
 }
 
 #message {
-    margin-top: 15px;
+    margin-top: 16px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .donate-banner {
+        min-height: 260px;
+        padding: 30px 25px;
+    }
+
+    .banner-content h1 {
+        font-size: 30px;
+    }
+
+    .banner-content h3 {
+        font-size: 14px;
+    }
+
+    .donate-container {
+        padding: 28px 20px;
+        margin: 25px auto;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .page-header {
+        padding: 15px 20px;
+    }
 }

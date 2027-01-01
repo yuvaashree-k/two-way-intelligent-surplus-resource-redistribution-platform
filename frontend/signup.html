@@ -9,42 +9,89 @@
 </head>
 <body>
 
-    <div class="signup-container">
-        <h1>Create Account</h1>
-        <p>Join us in reducing waste and sharing resources.</p>
+    <div class="page-container">
 
-        <form id="signupForm">
+        <!-- LEFT IMAGE SECTION -->
+        <div class="image-section">
+            <div class="image-overlay">
+                <div class="brand-content">
 
-            <label for="name">Full Name</label>
-            <input type="text" id="name" required>
+                    <h1>
+                        Two-Way Intelligent Surplus Resource
+                        Redistribution Platform
+                    </h1>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" required>
+                    <div class="brand-message">
+                        <h2>Sharing Resources.<br>Spreading Kindness.</h2>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" required minlength="8">
+                        <p>
+                            Give what you can. Request what you need.
+                            Together, we can make a difference.
+                        </p>
+                    </div>
 
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone">
+                </div>
+            </div>
+        </div>
 
-            <label for="account_type">Account Type</label>
-            <select id="account_type" required>
-                <option value="">Select Account Type</option>
-                <option value="INDIVIDUAL">Individual</option>
-                <option value="NGO">NGO</option>
-            </select>
+        <!-- RIGHT SIGNUP SECTION -->
+        <div class="form-section">
 
-            <label for="organization_name">Organization Name</label>
-            <input type="text" id="organization_name">
+            <div class="signup-container">
 
-            <label for="address">Address</label>
-            <textarea id="address"></textarea>
+                <div class="welcome-text">
+                    <h1>Create Account</h1>
+                    <p>Join us in reducing waste and sharing resources.</p>
+                </div>
 
-            <button type="submit">Create Account</button>
+                <form id="signupForm">
 
-            <p id="message"></p>
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                        placeholder="Enter your full name" required>
 
-        </form>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email address" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Create a password"
+                        required minlength="8">
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                        placeholder="Enter your phone number">
+
+                    <label for="account_type">Account Type</label>
+                    <select id="account_type" required>
+                        <option value="">Select Account Type</option>
+                        <option value="INDIVIDUAL">Individual</option>
+                        <option value="NGO">NGO</option>
+                    </select>
+
+                    <label for="organization_name">Organization Name</label>
+                    <input type="text" id="organization_name"
+                        placeholder="Enter organization name">
+
+                    <label for="address">Address</label>
+                    <textarea id="address"
+                        placeholder="Enter your address"></textarea>
+
+                    <button type="submit">Create Account</button>
+
+                    <p id="message"></p>
+
+                </form>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="login.html">Log In</a>
+                </p>
+
+            </div>
+        </div>
+
     </div>
 
     <script src="signup.js"></script>

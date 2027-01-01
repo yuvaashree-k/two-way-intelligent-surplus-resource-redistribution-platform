@@ -3,90 +3,272 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-    background-color: #f4f6f9;
-    color: #333;
+    background: #f5f5ed;
+    color: #263b30;
 }
 
-header {
-    background-color: #24476b;
+/* Header */
+
+.admin-header {
+    background: #173e2b;
     color: white;
-    padding: 20px 40px;
+    padding: 17px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-header button {
-    background-color: white;
-    color: #24476b;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.logo-icon {
+    background: #e5d6ad;
+    color: #173e2b;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    background: #e5d6ad;
+    color: #173e2b;
     border: none;
-    padding: 10px 18px;
-    border-radius: 5px;
+    padding: 11px 19px;
+    border-radius: 7px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-main {
-    padding: 30px 40px;
+.back-btn:hover {
+    background: white;
+    transform: translateY(-2px);
 }
 
-main h2 {
-    margin-bottom: 10px;
+/* Main */
+
+.main-container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
 }
 
-#totalUsers {
+/* Banner */
+
+.users-banner {
+    min-height: 260px;
+    margin-top: 35px;
+    border-radius: 17px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13, 42, 27, 0.95),
+            rgba(13, 42, 27, 0.78),
+            rgba(13, 42, 27, 0.20)
+        ),
+        url("images/bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 40px 50px;
+    color: white;
+}
+
+.banner-content {
+    max-width: 570px;
+}
+
+.banner-tag,
+.small-heading {
+    color: #b5c99a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.banner-content h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.banner-content p:last-child {
+    color: #f1f1e8;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Users section */
+
+.users-section {
+    margin-top: 45px;
+    margin-bottom: 50px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading .small-heading {
+    color: #68866a;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    color: #173e2b;
+    margin-bottom: 7px;
+}
+
+.section-heading p:last-child {
+    color: #788078;
+    font-size: 14px;
+}
+
+/* Summary */
+
+.users-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: white;
+    border-left: 5px solid #527e65;
+    padding: 22px 25px;
+    border-radius: 12px;
     margin-bottom: 25px;
-    color: #555;
+    box-shadow: 0 5px 18px rgba(32, 54, 39, 0.05);
 }
+
+.summary-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #edf2e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.users-summary p {
+    color: #788078;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.users-summary h2 {
+    color: #173e2b;
+    font-size: 24px;
+}
+
+/* User cards */
 
 #usersContainer {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 20px;
 }
 
+/* Existing JavaScript-generated user cards */
+
 .user-card {
-    background-color: white;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid #e8e9df;
+    border-top: 4px solid #527e65;
+    box-shadow: 0 5px 18px rgba(32, 54, 39, 0.05);
+    transition: 0.3s;
+}
+
+.user-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(32, 54, 39, 0.10);
 }
 
 .user-card h3 {
-    color: #24476b;
-    margin-bottom: 15px;
+    color: #173e2b;
+    font-size: 19px;
+    margin-bottom: 16px;
 }
 
 .user-card p {
+    color: #667267;
+    font-size: 14px;
     margin-bottom: 12px;
-    line-height: 1.5;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .user-card button {
-    background-color: #24476b;
+    background: #315e43;
     color: white;
     border: none;
-    padding: 9px 16px;
-    border-radius: 5px;
+    padding: 10px 17px;
+    border-radius: 6px;
     cursor: pointer;
-    margin-top: 5px;
+    margin-top: 8px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 .user-card button:hover {
-    background-color: #183653;
+    background: #173e2b;
+    transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 18px;
+/* Footer */
+
+footer {
+    background: #173e2b;
+    color: #e8e8dc;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .admin-header {
+        padding: 15px 5%;
         flex-direction: column;
         gap: 15px;
     }
 
-    main {
-        padding: 20px;
+    .logo {
+        font-size: 18px;
+    }
+
+    .main-container {
+        width: 91%;
+    }
+
+    .users-banner {
+        min-height: 240px;
+        padding: 28px;
+    }
+
+    .banner-content h1 {
+        font-size: 29px;
+    }
+
+    #usersContainer {
+        grid-template-columns: 1fr;
     }
 }

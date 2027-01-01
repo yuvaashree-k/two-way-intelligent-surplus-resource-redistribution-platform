@@ -4,64 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donate Resources - Share & Care</title>
+    <title>Donate Resources | Resource Redistribution</title>
     <link rel="stylesheet" href="donate.css">
 </head>
 <body>
 
-    <div class="donate-container">
-        <h1>Donate Resources</h1>
-        <p>Share your surplus resources with people in need.</p>
+    <header class="page-header">
+        <a href="dashboard.html" class="back-link">← Dashboard</a>
+        <span>Make a Difference Today</span>
+    </header>
 
-        <form id="donateForm">
+    <main class="donate-page">
 
-            <label>Resource Category</label>
-            <select id="category" required>
-                <option value="">Select Category</option>
-                <option value="Food">Food</option>
-                <option value="Clothes">Clothes</option>
-                <option value="Books">Books</option>
-                <option value="Other">Other</option>
-            </select>
-            <label>Resource Name</label>
-            <input
-                type="text"
-                id="resource_name"
-                placeholder="Example: Rice Bags, Winter Clothes"
-                required
-            >
+        <section class="donate-banner">
+            <div class="banner-content">
+                <p>GIVE WITH KINDNESS</p>
+                <h1>Donate Resources</h1>
+                <h3>One small contribution can make someone's day better.</h3>
+            </div>
+        </section>
 
-            <label>Description</label>
-            <textarea id="description" placeholder="Describe the resource"></textarea>
+        <section class="donate-container">
 
-            <label>Quantity</label>
-            <input type="number" id="quantity" min="0.01" step="0.01" required>
+            <div class="form-heading">
+                <h2>Donation Details</h2>
+                <p>Tell us about the resources you would like to share.</p>
+            </div>
 
-            <label>Unit</label>
-            <input type="text" id="unit" placeholder="Example: kg, meals, pieces">
+            <form id="donateForm">
 
-            <label>Condition</label>
-            <input type="text" id="item_condition" placeholder="Fresh, Good, Unused">
-            <label>Upload Resource Image</label>
-            <input
-                type="file"
-                id="resource_image"
-                accept="image/*"
-            >
-            <label>Expiry Date (if applicable)</label>
-            <input type="datetime-local" id="expiry_date">
+                <div class="form-section-title">
+                    <span>01</span>
+                    Resource Information
+                </div>
 
-            <label>Pickup Location</label>
-            <textarea id="pickup_location" required></textarea>
+                <label for="category">Resource Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Clothes">Clothes</option>
+                    <option value="Books">Books</option>
+                    <option value="Other">Other</option>
+                </select>
 
-            <button type="submit">Submit Donation</button>
+                <label for="resource_name">Resource Name</label>
+                <input
+                    type="text"
+                    id="resource_name"
+                    placeholder="Example: Rice Bags, Winter Clothes"
+                    required
+                >
 
-            <p id="message"></p>
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Describe the resources you are donating..."
+                ></textarea>
 
-        </form>
-    </div>
+                <div class="form-row">
+
+                    <div>
+                        <label for="quantity">Quantity</label>
+                        <input
+                            type="number"
+                            id="quantity"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter quantity"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="unit">Unit</label>
+                        <input
+                            type="text"
+                            id="unit"
+                            placeholder="kg, meals, pieces"
+                        >
+                    </div>
+
+                </div>
+
+                <label for="item_condition">Condition</label>
+                <input
+                    type="text"
+                    id="item_condition"
+                    placeholder="Fresh, Good, Unused"
+                >
+
+                <div class="form-section-title second-section">
+                    <span>02</span>
+                    Image and Availability
+                </div>
+
+                <label for="resource_image">Upload Resource Image</label>
+
+                <div class="upload-box">
+                    <div class="upload-icon">📷</div>
+                    <p>Upload a photograph of your resource</p>
+                    <span>Choose an image from your device</span>
+
+                    <input
+                        type="file"
+                        id="resource_image"
+                        accept="image/*"
+                    >
+                </div>
+
+                <label for="expiry_date">
+                    Expiry Date (if applicable)
+                </label>
+                <input type="datetime-local" id="expiry_date">
+
+                <div class="form-section-title second-section">
+                    <span>03</span>
+                    Pickup Information
+                </div>
+
+                <label for="pickup_location">Pickup Location</label>
+                <textarea
+                    id="pickup_location"
+                    placeholder="Enter the location where the resource can be collected"
+                    required
+                ></textarea>
+
+                <button type="submit">Submit Donation →</button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+        <footer>
+            Every act of sharing brings hope to someone.
+        </footer>
+
+    </main>
 
     <script src="offline-storage.js"></script>
-<script src="donate.js"></script>
+    <script src="donate.js"></script>
+
 </body>
 </html>

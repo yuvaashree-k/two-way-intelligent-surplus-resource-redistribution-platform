@@ -4,21 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donation Management - Admin</title>
+    <title>Donation Management | IDP</title>
     <link rel="stylesheet" href="admin-donations.css">
 </head>
 <body>
 
     <header>
-        <h1>Donation Management</h1>
+        <h1>IDP | Donation Management</h1>
+
         <button onclick="window.location.href='admin-dashboard.html'">
-            Back to Dashboard
+            ← Back to Dashboard
         </button>
     </header>
 
+    <section class="donations-banner">
+        <div class="banner-content">
+            <h2>Donation Management</h2>
+            <p>Monitor, review and manage all resource donations.</p>
+        </div>
+    </section>
+
     <main>
-        <h2>All Donations</h2>
-        <p id="totalDonations">Loading donations...</p>
+        <section class="page-heading">
+            <div>
+                <h2>All Donations</h2>
+                <p>Review donation details and their verification status.</p>
+            </div>
+
+            <div class="donation-count">
+                <span>Total Donations</span>
+                <p id="totalDonations">Loading donations...</p>
+            </div>
+        </section>
 
         <div id="donationsContainer"></div>
     </main>

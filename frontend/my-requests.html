@@ -1,24 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Requests</title>
+    <title>My Requests | Resource Redistribution</title>
     <link rel="stylesheet" href="my-requests.css">
 </head>
 <body>
 
-    <div class="requests-container">
-        <h1>My Requests</h1>
-        <p>View the resources you have requested.</p>
+    <header class="page-header">
+        <a href="dashboard.html">← Dashboard</a>
+        <span>Every Need Deserves Attention</span>
+    </header>
 
-        <div id="requestsList">
-            <p>Loading your requests...</p>
+    <!-- Banner -->
+    <section class="requests-banner">
+        <div class="banner-content">
+            <p>YOUR NEEDS MATTER TO US</p>
+            <h1>My Requests</h1>
+            <h3>Track the resources you need and stay updated.</h3>
+        </div>
+    </section>
+
+    <!-- Requests Section -->
+    <main class="requests-container">
+
+        <div class="section-heading">
+            <h2>Your Resource Requests</h2>
+            <p>View and keep track of the resources you have requested.</p>
         </div>
 
-        <button id="backBtn">Back to Dashboard</button>
-    </div>
+        <div id="requestsList">
+            <p class="loading-text">Loading your requests...</p>
+        </div>
+
+        <button id="backBtn" class="back-btn">
+            ← Back to Dashboard
+        </button>
+
+    </main>
+
+    <footer>
+        Sharing resources. Creating a better tomorrow.
+    </footer>
 
     <script src="my-requests.js"></script>
+
 </body>
 </html>

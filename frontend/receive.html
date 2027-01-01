@@ -4,19 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receive Resources - Share & Care</title>
+    <title>Request Resources | Resource Redistribution</title>
     <link rel="stylesheet" href="receive.css">
 </head>
 <body>
 
-    <div class="receive-container">
+    <header class="page-header">
+        <a href="dashboard.html">← Dashboard</a>
+        <span>Sharing Resources, Spreading Hope</span>
+    </header>
 
-        <h1>Request Resources</h1>
-        <p>Tell us what resources you need.</p>
+    <!-- Banner -->
+    <section class="receive-banner">
+        <div class="banner-content">
+            <p>LET'S MAKE A DIFFERENCE TOGETHER</p>
+            <h1>Request Resources</h1>
+            <h3>Tell us what resources you need. We're here to help.</h3>
+        </div>
+    </section>
+
+    <!-- Request Form -->
+    <main class="receive-container">
+
+        <div class="form-heading">
+            <h2>Tell Us What You Need</h2>
+            <p>Provide the details below so we can help connect you with available resources.</p>
+        </div>
 
         <form id="receiveForm">
 
-            <label>Resource Name</label>
+            <h3 class="section-title">01. Resource Information</h3>
+
+            <label for="resource_name">Resource Name</label>
             <input
                 type="text"
                 id="resource_name"
@@ -24,7 +43,7 @@
                 required
             >
 
-            <label>Resource Category</label>
+            <label for="category">Resource Category</label>
             <select id="category" required>
                 <option value="">Select Category</option>
                 <option value="Food">Food</option>
@@ -33,57 +52,78 @@
                 <option value="Other">Other</option>
             </select>
 
-            <label>Description</label>
+            <label for="description">Description</label>
             <textarea
                 id="description"
-                placeholder="Describe what you need"
+                placeholder="Describe the resources you need..."
             ></textarea>
 
-            <label>Quantity</label>
-            <input
-                type="number"
-                id="quantity"
-                min="0.01"
-                step="0.01"
-                required
-            >
+            <div class="form-row">
 
-            <label>Unit</label>
-            <input
-                type="text"
-                id="unit"
-                placeholder="Example: kg, pieces, meals"
-            >
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter quantity"
+                        required
+                    >
+                </div>
 
-            <label>Urgency</label>
+                <div class="form-group">
+                    <label for="unit">Unit</label>
+                    <input
+                        type="text"
+                        id="unit"
+                        placeholder="kg, pieces, meals"
+                    >
+                </div>
+
+            </div>
+
+            <h3 class="section-title">02. Priority and Timeline</h3>
+
+            <label for="urgency">Urgency</label>
             <select id="urgency" required>
                 <option value="LOW">Low</option>
                 <option value="MEDIUM" selected>Medium</option>
                 <option value="HIGH">High</option>
             </select>
 
-            <label>Required By</label>
+            <label for="required_by">Required By</label>
             <input type="datetime-local" id="required_by">
 
-            <label>Delivery Location</label>
+            <h3 class="section-title">03. Delivery Information</h3>
+
+            <label for="delivery_location">Delivery Location</label>
             <textarea
                 id="delivery_location"
-                placeholder="Enter your location"
+                placeholder="Enter your complete delivery location"
                 required
             ></textarea>
 
-            <button type="submit">Submit Resource Request</button>
+            <button type="submit" class="submit-btn">
+                Submit Resource Request →
+            </button>
 
             <p id="message"></p>
 
         </form>
 
-        <button type="button" id="backBtn">Back to Dashboard</button>
+        <button type="button" id="backBtn" class="back-btn">
+            ← Back to Dashboard
+        </button>
 
-    </div>
+    </main>
+
+    <footer>
+        Sharing resources. Creating a better tomorrow.
+    </footer>
 
     <script src="offline-storage.js"></script>
-<script src="receive.js"></script>
+    <script src="receive.js"></script>
 
 </body>
 </html>

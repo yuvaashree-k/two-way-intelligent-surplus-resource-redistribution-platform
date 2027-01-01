@@ -4,21 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request Management - Admin</title>
+    <title>Request Management | IDP</title>
     <link rel="stylesheet" href="admin-requests.css">
 </head>
 <body>
 
     <header>
-        <h1>Request Management</h1>
+        <h1>IDP | Request Management</h1>
+
         <button onclick="window.location.href='admin-dashboard.html'">
-            Back to Dashboard
+            ← Back to Dashboard
         </button>
     </header>
 
+    <section class="requests-banner">
+        <div class="banner-content">
+            <h2>Manage Resource Requests</h2>
+            <p>Review requests, monitor verification and help resources reach people who need them.</p>
+        </div>
+    </section>
+
     <main>
-        <h2>All Resource Requests</h2>
-        <p id="totalRequests">Loading requests...</p>
+        <section class="page-heading">
+            <div>
+                <h2>All Resource Requests</h2>
+                <p>View and manage resource requests submitted through IDP.</p>
+            </div>
+
+            <div class="request-count">
+                <span>Total Requests</span>
+                <p id="totalRequests">Loading requests...</p>
+            </div>
+        </section>
 
         <div id="requestsContainer"></div>
     </main>

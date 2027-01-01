@@ -4,25 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Users - Admin</title>
+    <title>IDP | Manage Users</title>
     <link rel="stylesheet" href="admin-users.css">
 </head>
 <body>
 
-    <header>
-        <h1>User Management</h1>
-        <button onclick="window.location.href='admin-dashboard.html'">
-            Back to Dashboard
+    <header class="admin-header">
+        <div class="logo">
+            <span class="logo-icon">IDP</span>
+            <span>User Management</span>
+        </div>
+
+        <button class="back-btn"
+            onclick="window.location.href='admin-dashboard.html'">
+            ← Back to Dashboard
         </button>
     </header>
 
-    <main>
-        <h2>Registered Users</h2>
-        <p id="totalUsers">Loading users...</p>
+    <main class="main-container">
 
-        <div id="usersContainer"></div>
+        <!-- Banner -->
+        <section class="users-banner">
+            <div class="banner-content">
+                <p class="banner-tag">ADMINISTRATION</p>
+                <h1>Manage Users</h1>
+                <p>
+                    Monitor registered individuals and organisations,
+                    review accounts and manage user verification.
+                </p>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="users-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">USER DIRECTORY</p>
+                    <h2>Registered Users</h2>
+                    <p>View and manage all platform accounts.</p>
+                </div>
+            </div>
+
+            <div class="users-summary">
+                <div class="summary-icon">👥</div>
+                <div>
+                    <p>Total Registered Users</p>
+                    <h2 id="totalUsers">Loading users...</h2>
+                </div>
+            </div>
+
+            <!-- Existing JavaScript loads user cards here -->
+            <div id="usersContainer"></div>
+
+        </section>
+
     </main>
 
+    <footer>
+        <p>© 2027 IDP | Intelligent Surplus Resource Redistribution Platform</p>
+    </footer>
+
     <script src="admin-users.js"></script>
+
 </body>
 </html>

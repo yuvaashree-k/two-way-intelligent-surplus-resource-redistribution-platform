@@ -4,21 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - Share & Care</title>
+    <title>My Profile - IDP</title>
     <link rel="stylesheet" href="profile.css">
 </head>
 <body>
 
-    <div class="profile-container">
-        <h1>My Profile</h1>
+    <header class="page-header">
+        <h2>IDP</h2>
+        <p>Your profile and account details</p>
+    </header>
 
-        <div id="profileDetails">
+    <section class="profile-banner">
+        <div class="banner-content">
+            <h1>My Profile</h1>
+            <p>Manage your account information</p>
+        </div>
+    </section>
+
+    <main class="profile-container">
+
+        <div class="profile-heading">
+            <h2>Account Information</h2>
+            <p>Your registered details are displayed below.</p>
+        </div>
+
+        <div id="profileDetails" class="profile-details">
             Loading profile...
         </div>
 
-        <button id="backButton">Back to Dashboard</button>
-        <button id="logoutButton">Logout</button>
-    </div>
+        <div class="profile-actions">
+            <button id="backButton" class="back-btn">Back to Dashboard</button>
+            <button id="logoutButton" class="logout-btn">Logout</button>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Sharing resources, spreading kindness.</p>
+    </footer>
 
     <script src="profile.js"></script>
 </body>

@@ -4,58 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Share & Care</title>
+    <title>Dashboard | Resource Redistribution</title>
     <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
 
     <header>
-        <h2>Share & Care</h2>
-        <button id="logoutBtn">Logout</button>
+        <h2>Resource Redistribution</h2>
+
+        <div class="header-actions">
+            <button id="profileBtn" class="profile-btn">My Profile</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
     </header>
 
     <main class="dashboard-container">
 
-        <h1 id="welcomeMessage">Welcome!</h1>
+        <section class="welcome-section">
+            <p class="eyebrow">TOGETHER, WE CAN MAKE A DIFFERENCE</p>
+            <h1 id="welcomeMessage">Welcome!</h1>
+            <p class="subtitle">
+                Every resource shared brings us one step closer
+                to a more caring and sustainable community.
+            </p>
+        </section>
 
-        <p class="subtitle">
-            Together, let's reduce waste and redistribute useful resources.
-        </p>
-
-        <h2>What would you like to do today?</h2>
+        <h2 class="section-title">How would you like to contribute today?</h2>
 
         <div class="choice-container">
 
             <div class="choice-card">
-                <div class="icon">❤️</div>
-                <h3>Donate Resources</h3>
-                <p>
-                    Share surplus food, clothes and other usable
-                    resources with people who need them.
-                </p>
-                <button id="donateBtn">Donate Now</button>
-                <br>
-                <button id="myDonationsBtn">My Donations</button>
+                <img src="images/donate-card.jpg"
+                     alt="Volunteers sorting donated resources">
+
+                <div class="card-content">
+                    <h3>Donate Resources</h3>
+                    <p>
+                        Share surplus food, clothes, books and
+                        other useful resources with people in need.
+                    </p>
+
+                    <button id="donateBtn">Donate Now →</button>
+                    <button id="myDonationsBtn" class="secondary-btn">
+                        My Donations
+                    </button>
+                </div>
             </div>
 
             <div class="choice-card">
-                <div class="icon">📦</div>
-                <h3>Receive Resources</h3>
-                <p>
-                    Find available resources and request items
-                    required by you or your organization.
-                </p>
-                <button id="receiveBtn">Find Resources</button>
-                <br>
-                <button id="myRequestsBtn">My Requests</button>
+                <img src="images/receive-card.jpg"
+                     alt="Volunteers distributing donated groceries">
+
+                <div class="card-content">
+                    <h3>Receive Resources</h3>
+                    <p>
+                        Discover available resources and request
+                        the items you or your organization need.
+                    </p>
+
+                    <button id="receiveBtn">Find Resources →</button>
+                    <button id="myRequestsBtn" class="secondary-btn">
+                        My Requests
+                    </button>
+                </div>
             </div>
 
         </div>
 
         <p id="message"></p>
 
+        <footer>
+            Sharing what we have. Supporting those who need it.
+        </footer>
+
     </main>
 
     <script src="dashboard.js"></script>
+
+    <script>
+        document.getElementById("profileBtn").addEventListener("click", function () {
+            window.location.href = "profile.html";
+        });
+    </script>
+
 </body>
 </html>

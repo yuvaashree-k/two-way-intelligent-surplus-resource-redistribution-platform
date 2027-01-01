@@ -4,23 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transaction Monitoring - Share & Care</title>
+    <title>Transaction Monitoring | IDP</title>
     <link rel="stylesheet" href="admin-transactions.css">
 </head>
 <body>
 
     <header>
-        <h1>Share & Care - Transaction Monitoring</h1>
+        <h1>IDP | Transaction Monitoring</h1>
+
         <button onclick="window.location.href='admin-dashboard.html'">
-            Back to Dashboard
+            ← Back to Dashboard
         </button>
     </header>
 
-    <main>
-        <h2>All Transactions</h2>
-        <p>Monitor confirmed matches and their delivery status.</p>
+    <section class="transactions-banner">
+        <div class="banner-content">
+            <h2>Transaction Monitoring</h2>
+            <p>Track confirmed matches, monitor deliveries and ensure resources reach their intended recipients.</p>
+        </div>
+    </section>
 
-        <h3 id="totalTransactions">Loading...</h3>
+    <main>
+        <section class="page-heading">
+            <div>
+                <h2>All Transactions</h2>
+                <p>Monitor confirmed matches and their delivery status.</p>
+            </div>
+
+            <div class="transaction-count">
+                <span>Total Transactions</span>
+                <h3 id="totalTransactions">Loading...</h3>
+            </div>
+        </section>
 
         <div id="transactionsContainer">
             Loading transactions...

@@ -1,84 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Share & Care</title>
+    <title>IDP | Admin Dashboard</title>
     <link rel="stylesheet" href="admin-dashboard.css">
 </head>
 <body>
 
-    <header>
-        <h1>Share & Care - Admin Panel</h1>
-        <button id="logoutButton">Logout</button>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="logo">
+            <span class="logo-icon">IDP</span>
+            <span>Admin Panel</span>
+        </div>
+
+        <button id="logoutButton" class="logout-btn">Logout</button>
     </header>
 
-    <main>
-        <h2 id="welcomeMessage">Welcome, Admin!</h2>
-        <p>Manage and monitor the resource redistribution platform.</p>
+    <main class="dashboard-container">
 
-        <!-- Dashboard Summary -->
-        <div class="admin-container">
+        <!-- Welcome Banner -->
+        <section class="admin-banner">
+            <div class="banner-content">
+                <p class="banner-tag">ADMINISTRATION</p>
+                <h1>Welcome Back!</h1>
+                <h2 id="welcomeMessage">Welcome, Admin!</h2>
+                <p>
+                    Monitor activities, manage resources and help
+                    build a better redistribution platform.
+                </p>
+            </div>
+        </section>
 
-            <div class="admin-card">
-                <h3>Total Users</h3>
-                <p id="totalUsers">Loading...</p>
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="section-heading">
+                <p class="small-heading">OVERVIEW</p>
+                <h2>Platform Statistics</h2>
+                <p>Keep track of the platform's overall activity.</p>
             </div>
 
-            <div class="admin-card">
-                <h3>Total Donations</h3>
-                <p id="totalDonations">Loading...</p>
+            <div class="stats-grid">
+
+                <div class="stat-card users-card">
+                    <div class="stat-icon">👥</div>
+                    <p>Total Users</p>
+                    <h2 id="totalUsers">0</h2>
+                    <span>Registered accounts</span>
+                </div>
+
+                <div class="stat-card donations-card">
+                    <div class="stat-icon">🎁</div>
+                    <p>Total Donations</p>
+                    <h2 id="totalDonations">0</h2>
+                    <span>Resources offered</span>
+                </div>
+
+                <div class="stat-card requests-card">
+                    <div class="stat-icon">🤝</div>
+                    <p>Total Requests</p>
+                    <h2 id="totalRequests">0</h2>
+                    <span>Resources requested</span>
+                </div>
+
+                <div class="stat-card pending-card">
+                    <div class="stat-icon">⏳</div>
+                    <p>Pending Verifications</p>
+                    <h2 id="pendingVerifications">0</h2>
+                    <span>Awaiting approval</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Graphs -->
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <p class="small-heading">ANALYTICS</p>
+                <h2>Platform Activity</h2>
+                <p>A visual overview of users, donations and requests.</p>
             </div>
 
-            <div class="admin-card">
-                <h3>Total Requests</h3>
-                <p id="totalRequests">Loading...</p>
+            <div class="charts-grid">
+
+                <!-- Bar Graph -->
+                <div class="chart-card">
+                    <h3>Activity Overview</h3>
+                    <p class="chart-description">
+                        Comparison of platform statistics
+                    </p>
+
+                    <div class="bar-chart">
+
+                        <div class="bar-item">
+                            <div class="bar-value" id="usersBarValue">0</div>
+                            <div class="bar-track">
+                                <div class="bar users-bar" id="usersBar"></div>
+                            </div>
+                            <span>Users</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-value" id="donationsBarValue">0</div>
+                            <div class="bar-track">
+                                <div class="bar donations-bar" id="donationsBar"></div>
+                            </div>
+                            <span>Donations</span>
+                        </div>
+
+                        <div class="bar-item">
+                            <div class="bar-value" id="requestsBarValue">0</div>
+                            <div class="bar-track">
+                                <div class="bar requests-bar" id="requestsBar"></div>
+                            </div>
+                            <span>Requests</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Verification Overview -->
+                <div class="chart-card verification-card">
+                    <h3>Verification Overview</h3>
+                    <p class="chart-description">
+                        Pending verification status
+                    </p>
+
+                    <div class="verification-visual">
+                        <div class="verification-circle" id="verificationCircle">
+                            <div class="circle-inner">
+                                <h2 id="verificationPercentage">0</h2>
+                                <span>Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verification-legend">
+                        <span>
+                            <i class="legend-dot pending-dot"></i>
+                            Pending verifications
+                        </span>
+                        <p id="verificationSummary">Loading statistics...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Management -->
+        <section class="management-section">
+
+            <div class="section-heading">
+                <p class="small-heading">MANAGEMENT</p>
+                <h2>Manage Platform</h2>
+                <p>Access different sections of the administration panel.</p>
             </div>
 
-            <div class="admin-card">
-                <h3>Pending Verifications</h3>
-                <p id="pendingVerifications">Loading...</p>
+            <div class="management-grid">
+
+                <a href="admin-users.html" class="management-card">
+                    <div class="management-icon">👥</div>
+                    <h3>Manage Users</h3>
+                    <p>View registered users and verify accounts.</p>
+                    <span>Manage Users →</span>
+                </a>
+
+                <a href="admin-donations.html" class="management-card">
+                    <div class="management-icon">🎁</div>
+                    <h3>Manage Donations</h3>
+                    <p>Review donations and verify available resources.</p>
+                    <span>Manage Donations →</span>
+                </a>
+
+                <a href="admin-requests.html" class="management-card">
+                    <div class="management-icon">📦</div>
+                    <h3>Manage Requests</h3>
+                    <p>Review and monitor resource requests.</p>
+                    <span>Manage Requests →</span>
+                </a>
+
+                <a href="admin-transactions.html" class="management-card">
+                    <div class="management-icon">🔄</div>
+                    <h3>Transactions</h3>
+                    <p>Monitor resource redistribution activities.</p>
+                    <span>View Transactions →</span>
+                </a>
+
             </div>
+        </section>
 
-        </div>
-
-        <!-- Admin Management Options -->
-        <div class="admin-container">
-
-            <div class="admin-card">
-                <h3>User Verification</h3>
-                <p>Review and verify registered users and NGOs.</p>
-                <button onclick="window.location.href='admin-users.html'">
-                    Manage Users
-                </button>
-            </div>
-
-            <div class="admin-card">
-                <h3>Donation Management</h3>
-                <p>Review donated food, clothes and other resources.</p>
-                <button onclick="window.location.href='admin-donations.html'">
-                    View Donations
-                </button>
-            </div>
-
-            <div class="admin-card">
-                <h3>Request Management</h3>
-                <p>Review resource requests from individuals and NGOs.</p>
-                <button onclick="window.location.href='admin-requests.html'">
-                    View Requests
-                </button>
-            </div>
-
-            <div class="admin-card">
-                <h3>Transaction Monitoring</h3>
-                <p>Monitor confirmed matches and delivery status.</p>
-                <button onclick="window.location.href='admin-transactions.html'">
-                    View Transactions
-                </button>
-            </div>
-
-        </div>
     </main>
+
+    <footer>
+        <p>© 2027 IDP | Intelligent Surplus Resource Redistribution Platform</p>
+    </footer>
 
     <script src="admin-dashboard.js"></script>
 </body>
